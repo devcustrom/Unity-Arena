@@ -83,7 +83,7 @@ namespace ArenaSurvival.Player
             }
 
             int bodyId =
-                hitBody.GetInstanceID();
+                hitBody.GetEntityId();
 
             if (lastPushTimeByBody.TryGetValue(
                     bodyId,
