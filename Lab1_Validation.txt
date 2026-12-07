@@ -1,0 +1,35 @@
+Лабораторная работа №1 — проверка результата
+Дата: 2026-12-07 13:23:33
+Unity: 6000.6.0f1
+Сцена: Assets/_Project/Scenes/Level_01.unity
+
+Спрайты:
+  Background: Assets/_Project/Art/Sprites/T_Background.png | PPU=100 | Mode=Single | Type=Sprite
+  Player: Assets/_Project/Art/Sprites/T_Player.png | PPU=100 | Mode=Single | Type=Sprite
+  Plate_Normal: Assets/_Project/Art/Sprites/T_Plate_Normal.png | PPU=100 | Mode=Single | Type=Sprite
+  Plate_Bonus: Assets/_Project/Art/Sprites/T_Plate_Bonus.png | PPU=100 | Mode=Single | Type=Sprite
+  ShootPoint: Assets/_Project/Art/Sprites/T_ShootPoint.png | PPU=100 | Mode=Single | Type=Sprite
+
+Префабы:
+  Assets/_Project/Prefabs/Characters/PF_Player.prefab -> True
+  Assets/_Project/Prefabs/Gameplay/PF_Plate_Normal.prefab -> True
+  Assets/_Project/Prefabs/Gameplay/PF_Plate_Bonus.prefab -> True
+
+Sorting Layers:
+  Background
+  Gameplay
+  Effects
+  Foreground
+
+Иерархия Level_01:
+- Level_01
+  - Environment
+    - Background
+  - Gameplay
+    - Player
+      - ShootPoint
+    - SpawnPoints
+      - SpawnPoint_Left
+      - SpawnPoint_Right
+  - Cameras
+    - Main Camera

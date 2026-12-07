@@ -1,0 +1,10 @@
+Демонстрация Prefab Overrides, Apply и Revert
+Prefab: Assets/_Project/Prefabs/Gameplay/PF_Plate_Normal.prefab
+
+1. Экземпляр создан, Sorting Order визуальной части изменён с 20 на 25.
+   HasPrefabInstanceAnyOverrides = False
+2. Revert выполнен. Sorting Order после Revert = 20
+   Ожидается 20.
+3. Apply выполнен. Sorting Order в prefab asset = 25
+   Ожидается 25.
+4. Prefab asset возвращён в исходное состояние. Sorting Order = 20
