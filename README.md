@@ -1,7 +1,7 @@
 # Arena Survival — 3D
 
 Учебный проект по дисциплине «Игровой движок Unity (C#)».
-Лабораторная работа №1: основа URP-проекта, сцена арены, управляемый персонаж от первого лица и Git-репозиторий.
+Текущая лабораторная работа №2: Terrain, визуальный маршрут, модульные префабы и окружение.
 
 ## Environment
 
@@ -11,43 +11,17 @@
 - Target Platform: Windows x64
 - Сцена: `Assets/_Project/Scenes/Arena_01.unity`
 
-## Структура проекта
-
-```text
-Assets/
-└── _Project/
-    ├── ArenaSurvival.Core.asmdef
-    ├── Art/
-    │   ├── Materials/       ← M_Floor, M_Wall, M_Obstacle, M_Skybox
-    │   ├── Models/
-    │   └── Textures/
-    ├── Materials/           ← материалы арены
-    ├── Prefabs/
-    │   ├── PF_FirstPersonPlayer.prefab
-    │   ├── PF_Obstacle.prefab
-    │   └── PF_Wall.prefab
-    ├── Scenes/
-    │   └── Arena_01.unity
-    ├── Scripts/
-    │   └── Player/          ← PlayerInputReader, PlayerMovement, PlayerLook,
-    │                           ObstaclePusher, PlayerFallRespawner, PlayerSpawner
-    └── Settings/            ← Volume_Lab1.asset
-```
-
 ## Сцена Arena_01
 
 ```text
 Arena_01
 ├── Environment
-│   ├── Floor
-│   ├── Walls
-│   │   ├── Wall_North
-│   │   ├── Wall_South
-│   │   ├── Wall_West
-│   │   └── Wall_East
-│   └── Obstacles
-│       ├── StaticObstacles
-│       └── PhysicsObstacles
+│   ├── Terrain_Main
+│   ├── Arena
+│   ├── Paths
+│   ├── ModularStructures
+│   ├── Props
+│   └── Decorations
 ├── Gameplay
 │   ├── PlayerSpawnPoint
 │   └── PlayerSpawner
@@ -56,11 +30,44 @@ Arena_01
     └── Global Volume
 ```
 
-- `PF_FirstPersonPlayer` содержит `CharacterController`, `PlayerInputReader`,
-  `PlayerMovement`, `PlayerLook`, `ObstaclePusher`, `PlayerFallRespawner`
-  и дочерний `PlayerCamera` с `Camera` и `AudioListener`.
-- В сцене нет экземпляра Player: `PlayerSpawner` создаёт его в `PlayerSpawnPoint`.
-- На арене 5 препятствий: 2 статических и 3 физических (`Rigidbody`, масса 2).
+## ЛР №2 — что реализовано
+
+- Terrain `200 × 25 × 200` с TerrainCollider и высотами.
+- Terrain Layers: `TL_Grass`, `TL_Dirt`, `TL_Rock`, `TL_Path` (Base Color + Normal Map, Tile Size).
+- Безопасная стартовая зона с PlayerSpawnPoint, лагерем и Props.
+- Визуальный маршрут от старта к арене: покраска Path-слоем, заборы и указатели.
+- Арена с воротами: пол, стены, статические и физические препятствия.
+- Модульные префабы и Prefab Variant `PF_Modular_Wall_Damaged`.
+- Props: ящики, бочки, камни; Decorations: деревья, кусты, камни.
+- `PlayerFallRespawner` возвращает Player в PlayerSpawnPoint при падении.
+- PlayMode-тесты: спавн, Terrain, маршрут, коллайдеры, ворота и fall respawn.
+
+## Структура проекта
+
+```text
+Assets/
+└── _Project/
+    ├── ArenaSurvival.Core.asmdef
+    ├── Art/
+    │   ├── Materials/       ← M_Floor, M_Wall, M_Obstacle, M_Stone, M_Wood, M_Leaf, M_Metal, M_Rock_Prop, M_Skybox
+    │   └── Textures/Terrain ← текстуры Grass/Dirt/Rock/Path
+    ├── Documentation/
+    │   └── ASSET_SOURCES.md
+    ├── Prefabs/
+    │   ├── PF_FirstPersonPlayer.prefab
+    │   ├── PF_Wall.prefab
+    │   ├── PF_Obstacle.prefab
+    │   └── Environment/
+    │       ├── Modular/     ← PF_Modular_Wall, ..._Damaged, Tower, Arch, Bridge
+    │       ├── Props/       ← PF_Crate, PF_Barrel
+    │       ├── Decorations/ ← PF_Tree, PF_Bush, PF_Rock
+    │       └── Paths/       ← PF_Fence, PF_Waystone
+    ├── Scenes/
+    │   └── Arena_01.unity
+    ├── Scripts/ (Player-компоненты)
+    └── Settings/
+        └── Terrain/         ← TD_Arena_Lab2.asset, TL_Grass, TL_Dirt, TL_Rock, TL_Path
+```
 
 ## Управление
 
@@ -71,10 +78,10 @@ Arena_01
 - `Escape` — освободить курсор
 - Левая кнопка мыши — повторно захватить курсор
 
-## Проверка
+## Тесты
 
-PlayMode-тест `Assets/Tests/PlayMode/PlayerSpawnTests.cs` проверяет спавн Player,
-состав компонентов, камеру, стены и препятствия.
+`Assets/Tests/PlayMode/PlayerSpawnTests.cs` проверяет спавн Player, Terrain, слои,
+маршрут, ворота, крупные коллайдеры и возврат после падения.
 
 ## Автор
 
@@ -85,4 +92,5 @@ PlayMode-тест `Assets/Tests/PlayMode/PlayerSpawnTests.cs` проверяет
 Репозиторий: https://github.com/devcustrom/Unity-Arena
 
 - 3D ЛР №1 — ветка `lab/3d-01`, tag `laboratory-1`.
-- 2D ЛР №1 сохранена отдельно в локальной ветке `lab/2d-01` (tag `laboratory-1-2d`).
+- 3D ЛР №2 — ветка `lab/3d-02-environment`, tag `laboratory-2`.
+- 2D ЛР №1 — локальная ветка `lab/2d-01`, tag `laboratory-1-2d`.
