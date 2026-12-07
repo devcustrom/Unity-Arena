@@ -1,35 +1,88 @@
-# Arena Survival
+# Arena Survival — 3D
 
-2D-игра на Unity: «Стрельба по тарелкам»
+Учебный проект по дисциплине «Игровой движок Unity (C#)».
+Лабораторная работа №1: основа URP-проекта, сцена арены, управляемый персонаж от первого лица и Git-репозиторий.
 
-## Описание
+## Environment
 
-Учебный проект по созданию 2D-игры на Unity. Игрок стреляет по летящим тарелкам.
+- Unity Editor: 6000.6.0f1
+- Render Pipeline: Universal Render Pipeline
+- Input: Input System
+- Target Platform: Windows x64
+- Сцена: `Assets/_Project/Scenes/Arena_01.unity`
 
 ## Структура проекта
 
-```
+```text
 Assets/
 └── _Project/
-    ├── Art/Sprites/       ← Спрайты (Player, Plate_Normal, Plate_Bonus, Background, ShootPoint)
-    ├── Animations/        ← Анимации
-    ├── Audio/             ← Звуки
+    ├── ArenaSurvival.Core.asmdef
+    ├── Art/
+    │   ├── Materials/       ← M_Floor, M_Wall, M_Obstacle, M_Skybox
+    │   ├── Models/
+    │   └── Textures/
+    ├── Materials/           ← материалы арены
     ├── Prefabs/
-    │   ├── Characters/    ← PF_Player
-    │   └── Gameplay/      ← PF_Plate_Normal, PF_Plate_Bonus
-    ├── Scenes/            ← Level_01
-    ├── Scripts/           ← C# скрипты
-    ├── Settings/          ← Настройки рендера
-    └── UI/                ← Элементы интерфейса
+    │   ├── PF_FirstPersonPlayer.prefab
+    │   ├── PF_Obstacle.prefab
+    │   └── PF_Wall.prefab
+    ├── Scenes/
+    │   └── Arena_01.unity
+    ├── Scripts/
+    │   └── Player/          ← PlayerInputReader, PlayerMovement, PlayerLook,
+    │                           ObstaclePusher, PlayerFallRespawner, PlayerSpawner
+    └── Settings/            ← Volume_Lab1.asset
 ```
 
-## Требования
+## Сцена Arena_01
 
-- Unity 6000.6.0f1 (LTS)
-- Universal 2D template
+```text
+Arena_01
+├── Environment
+│   ├── Floor
+│   ├── Walls
+│   │   ├── Wall_North
+│   │   ├── Wall_South
+│   │   ├── Wall_West
+│   │   └── Wall_East
+│   └── Obstacles
+│       ├── StaticObstacles
+│       └── PhysicsObstacles
+├── Gameplay
+│   ├── PlayerSpawnPoint
+│   └── PlayerSpawner
+└── Lighting
+    ├── Directional Light
+    └── Global Volume
+```
+
+- `PF_FirstPersonPlayer` содержит `CharacterController`, `PlayerInputReader`,
+  `PlayerMovement`, `PlayerLook`, `ObstaclePusher`, `PlayerFallRespawner`
+  и дочерний `PlayerCamera` с `Camera` и `AudioListener`.
+- В сцене нет экземпляра Player: `PlayerSpawner` создаёт его в `PlayerSpawnPoint`.
+- На арене 5 препятствий: 2 статических и 3 физических (`Rigidbody`, масса 2).
 
 ## Управление
 
-- WASD / Стрелки — движение
-- Мышь — прицеливание
-- ЛКМ — стрельба
+- `W`, `A`, `S`, `D` — движение
+- `Left Shift` — ускорение
+- `Space` — прыжок
+- Мышь — осмотр
+- `Escape` — освободить курсор
+- Левая кнопка мыши — повторно захватить курсор
+
+## Проверка
+
+PlayMode-тест `Assets/Tests/PlayMode/PlayerSpawnTests.cs` проверяет спавн Player,
+состав компонентов, камеру, стены и препятствия.
+
+## Автор
+
+Хачатурян Алексей Александрович, группа VДБИ-301рки.
+
+## Git
+
+Репозиторий: https://github.com/devcustrom/Unity-Arena
+
+- 3D ЛР №1 — ветка `lab/3d-01`, tag `laboratory-1`.
+- 2D ЛР №1 сохранена отдельно в локальной ветке `lab/2d-01` (tag `laboratory-1-2d`).
