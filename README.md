@@ -1,17 +1,22 @@
-# Arena Survival
+# Clay Shooting — 2D-проект «Стрельба по тарелкам»
 
-2D-игра на Unity: «Стрельба по тарелкам»
+Учебный проект по дисциплине «Игровой движок Unity (C#)».
+Лабораторная работа №1 — основа 2D-проекта: сцена, спрайты, камера и префабы.
 
-## Описание
+## Environment
 
-Учебный проект по созданию 2D-игры на Unity. Игрок стреляет по летящим тарелкам.
+- Unity Editor: 6000.6.0f1
+- Render Pipeline: Universal Render Pipeline (2D Renderer)
+- Input: Input System
+- 2D: Sprite Editor (`com.unity.2d.sprite`)
+- Target Platform: Windows x64
 
 ## Структура проекта
 
-```
+```text
 Assets/
 └── _Project/
-    ├── Art/Sprites/       ← Спрайты (Player, Plate_Normal, Plate_Bonus, Background, ShootPoint)
+    ├── Art/Sprites/       ← T_Background, T_Player, T_Plate_Normal, T_Plate_Bonus, T_ShootPoint
     ├── Animations/        ← Анимации
     ├── Audio/             ← Звуки
     ├── Prefabs/
@@ -23,13 +28,35 @@ Assets/
     └── UI/                ← Элементы интерфейса
 ```
 
-## Требования
+## Сцена Level_01
 
-- Unity 6000.6.0f1 (LTS)
-- Universal 2D template
+```text
+Level_01
+├── Environment
+│   └── Background
+├── Gameplay
+│   ├── Player
+│   │   └── ShootPoint
+│   └── SpawnPoints
+│       ├── SpawnPoint_Left
+│       └── SpawnPoint_Right
+└── Cameras
+    └── Main Camera
+```
+
+- Камера: Orthographic, Size = 5, Game View 16:9.
+- Sorting Layers: Background → Gameplay → Effects → Foreground.
+- Все спрайты импортированы как Sprite (2D and UI), Sprite Mode = Single, Pixels Per Unit = 100.
 
 ## Управление
 
-- WASD / Стрелки — движение
-- Мышь — прицеливание
-- ЛКМ — стрельба
+В лабораторной работе №1 игровая логика ещё не добавляется.
+Управление персонажем и стрельба появятся в следующих лабораторных работах.
+
+## Автор
+
+Хачатурян Алексей Александрович, группа VДБИ-301рки.
+
+## Git
+
+Репозиторий: https://github.com/devcustrom/Unity-Arena
