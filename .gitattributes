@@ -175,3 +175,6 @@ LightingData.asset     binary
 *.pptx binary
 *.xlsx binary
 *.pdf binary
+
+# TerrainData is serialized as binary
+Assets/_Project/Settings/Terrain/TD_Arena_Lab2.asset binary
