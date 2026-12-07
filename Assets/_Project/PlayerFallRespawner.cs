@@ -16,6 +16,24 @@ namespace ArenaSurvival.Player
         [SerializeField]
         private float fallThreshold = -10f;
 
+        private void Awake()
+        {
+            if (spawnPoint == null)
+            {
+                GameObject spawn = GameObject.Find("PlayerSpawnPoint");
+
+                if (spawn != null)
+                {
+                    spawnPoint = spawn.transform;
+                }
+            }
+        }
+
+        public void SetSpawnPoint(Transform point)
+        {
+            spawnPoint = point;
+        }
+
         private void Update()
         {
             if (transform.position.y < fallThreshold)

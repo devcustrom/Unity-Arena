@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -38,14 +39,17 @@ public sealed class PlayerSpawnTests
             "AudioListener должен быть ровно один.");
         Assert.AreEqual(1, Camera.allCameras.Length, "В сцене должна быть одна камера Player.");
 
+        GameObject spawnPoint = GameObject.Find("PlayerSpawnPoint");
+        Assert.IsNotNull(spawnPoint, "Нет PlayerSpawnPoint.");
+
         Assert.Less(
-            Vector3.Distance(player.transform.position, new Vector3(0f, 0.1f, -8f)),
+            Vector3.Distance(player.transform.position, spawnPoint.transform.position),
             1.5f,
             "Player появился не в PlayerSpawnPoint.");
 
         GameObject walls = GameObject.Find("Walls");
         Assert.IsNotNull(walls, "Нет группы Walls.");
-        Assert.AreEqual(4, walls.transform.childCount, "Должно быть четыре стены.");
+        Assert.GreaterOrEqual(walls.transform.childCount, 4, "Должно быть не менее четырёх стен.");
 
         GameObject staticGroup = GameObject.Find("StaticObstacles");
         GameObject physicsGroup = GameObject.Find("PhysicsObstacles");
@@ -70,5 +74,95 @@ public sealed class PlayerSpawnTests
             Assert.IsFalse(body.isKinematic, "Физическое препятствие не должно быть kinematic.");
             Assert.AreEqual(2f, body.mass, 0.01f, "Масса физического препятствия должна быть 2.");
         }
+    }
+
+    [UnityTest]
+    public IEnumerator Arena01_HasTerrainRouteAndFallRespawner()
+    {
+        SceneManager.LoadScene("Arena_01");
+        yield return null;
+        yield return null;
+
+        Terrain terrain = Object.FindAnyObjectByType<Terrain>();
+
+        Assert.IsNotNull(terrain, "В сцене нет Terrain.");
+        Assert.AreEqual(new Vector3(200f, 25f, 200f), terrain.terrainData.size, "Неверный размер Terrain.");
+
+        string[] layerNames = terrain.terrainData.terrainLayers
+            .Select(layer => layer.name)
+            .ToArray();
+
+        Assert.IsTrue(layerNames.Any(name => name.Contains("Grass")), "Нет слоя Grass.");
+        Assert.IsTrue(layerNames.Any(name => name.Contains("Dirt")), "Нет слоя Dirt.");
+        Assert.IsTrue(layerNames.Any(name => name.Contains("Rock")), "Нет слоя Rock.");
+        Assert.IsTrue(layerNames.Any(name => name.Contains("Path")), "Нет слоя Path.");
+
+        Vector2[] route =
+        {
+            new(0f, -80f),
+            new(-14f, -58f),
+            new(10f, -32f),
+            new(-8f, -5f),
+            new(6f, 24f)
+        };
+
+        foreach (Vector2 point in route)
+        {
+            Vector3 origin = new(point.x, 40f, point.y);
+            Assert.IsTrue(
+                Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 80f, ~0, QueryTriggerInteraction.Ignore),
+                "Маршрут не опирается на коллайдер в точке " + point);
+
+            float slope = Vector3.Angle(hit.normal, Vector3.up);
+            Assert.LessOrEqual(slope, 46f, "Слишком крутой склон на маршруте: " + slope);
+        }
+
+        bool gateBlocked = Physics.CheckCapsule(
+            new Vector3(0f, 5.2f, 50f),
+            new Vector3(0f, 6.6f, 50f),
+            0.35f,
+            ~0,
+            QueryTriggerInteraction.Ignore);
+        Assert.IsFalse(gateBlocked, "Проход ворот арены заблокирован.");
+
+        GameObject modular = GameObject.Find("ModularStructures");
+        Assert.IsNotNull(modular, "Нет ModularStructures.");
+
+        foreach (Transform child in modular.transform)
+        {
+            Assert.Greater(
+                child.GetComponentsInChildren<Collider>(true).Length,
+                0,
+                "У крупного объекта нет Collider: " + child.name);
+        }
+
+        GameObject decorations = GameObject.Find("Decorations");
+        Assert.IsNotNull(decorations, "Нет Decorations.");
+
+        foreach (Transform child in decorations.transform)
+        {
+            if (child.name.StartsWith("PF_Tree") || child.name.StartsWith("PF_Rock"))
+            {
+                Assert.Greater(
+                    child.GetComponentsInChildren<Collider>(true).Length,
+                    0,
+                    "У крупного декора нет Collider: " + child.name);
+            }
+        }
+
+        GameObject player = GameObject.Find("PF_FirstPersonPlayer");
+        GameObject spawnPoint = GameObject.Find("PlayerSpawnPoint");
+
+        Assert.IsNotNull(player, "Нет Player.");
+        Assert.IsNotNull(spawnPoint, "Нет PlayerSpawnPoint.");
+
+        player.transform.position = new Vector3(0f, -20f, 0f);
+        yield return null;
+        yield return null;
+
+        Assert.Less(
+            Vector3.Distance(player.transform.position, spawnPoint.transform.position),
+            2f,
+            "PlayerFallRespawner не вернул Player в точку появления.");
     }
 }

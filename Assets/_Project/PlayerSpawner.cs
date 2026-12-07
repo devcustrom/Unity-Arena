@@ -1,3 +1,4 @@
+using ArenaSurvival.Player;
 using UnityEngine;
 
 namespace ArenaSurvival.Spawning
@@ -61,6 +62,14 @@ namespace ArenaSurvival.Spawning
 
             spawnedPlayer.name =
                 playerPrefab.name;
+
+            PlayerFallRespawner fallRespawner =
+                spawnedPlayer.GetComponent<PlayerFallRespawner>();
+
+            if (fallRespawner != null)
+            {
+                fallRespawner.SetSpawnPoint(spawnPoint);
+            }
         }
     }
 }
