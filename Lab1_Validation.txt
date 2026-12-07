@@ -1,0 +1,39 @@
+Лабораторная работа №1 (3D Arena Survival) — проверка
+Дата: 2026-12-07 15:51:00
+Unity: 6000.6.0f1
+Сцена: Assets/_Project/Scenes/Arena_01.unity
+
+Иерархия:
+- Arena_01
+  - Environment
+    - Floor
+    - Walls
+      - Wall_North
+      - Wall_South
+      - Wall_West
+      - Wall_East
+    - Obstacles
+      - StaticObstacles
+        - StaticObstacle_01
+        - StaticObstacle_02
+      - PhysicsObstacles
+        - PhysicsObstacle_01
+        - PhysicsObstacle_02
+        - PhysicsObstacle_03
+  - Gameplay
+    - PlayerSpawnPoint
+    - PlayerSpawner
+  - Lighting
+    - Directional Light
+    - Global Volume
+
+Player prefab:
+  CharacterController: True
+  CapsuleCollider: False
+  Rigidbody: False
+  AudioListener count: 1
+  Components: Transform, CharacterController, PlayerInputReader, PlayerMovement, PlayerLook, ObstaclePusher, PlayerFallRespawner
+
+Obstacles: StaticObstacles children = 2, PhysicsObstacles children = 3
+Build scenes:
+  Assets/_Project/Scenes/Arena_01.unity enabled=True
